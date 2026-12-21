@@ -6,8 +6,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "EcoLoop — Smart Waste Collection & Recycling",
-    template: "%s | EcoLoop",
+    default: "Wastelle — Smart Waste Collection & Recycling",
+    template: "%s | Wastelle",
   },
   description:
     "Request doorstep waste pickup, track every kilogram, pay online and see how your waste is recycled.",

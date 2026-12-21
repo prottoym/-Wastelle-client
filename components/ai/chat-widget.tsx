@@ -25,7 +25,7 @@ const SUGGESTIONS = [
 const WELCOME: Msg = {
   role: "assistant",
   content:
-    "Hi! I'm the EcoLoop assistant. Ask me about waste categories, how recycling works, or how to request a pickup. I can't see your personal requests or payments.",
+    "Hi! I'm the Wastelle assistant. Ask me about waste categories, how recycling works, or how to request a pickup. I can't see your personal requests or payments.",
 };
 
 export function ChatWidget() {
@@ -85,7 +85,7 @@ export function ChatWidget() {
                   <Bot className="size-4" />
                 </span>
                 <div>
-                  <p className="text-sm font-bold leading-none">EcoLoop Assistant</p>
+                  <p className="text-sm font-bold leading-none">Wastelle Assistant</p>
                   <p className="mt-1 text-xs opacity-80">Recycling &amp; waste helper</p>
                 </div>
               </div>

@@ -33,7 +33,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </ul>
         </div>
         <p className="relative text-xs text-sidebar-foreground/50">
-          © {new Date().getFullYear()} EcoLoop
+          © {new Date().getFullYear()} Wastelle. All rights reserved.
         </p>
       </div>
       <div className="flex items-center justify-center bg-background px-4 py-10 sm:px-8">

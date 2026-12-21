@@ -60,7 +60,7 @@ export default function ServicesPage() {
           <SectionHeading
             eyebrow="Our services"
             title="Waste management, handled end to end"
-            description="From doorstep collection to recycling, here is what EcoLoop does for you."
+            description="From doorstep collection to recycling, here is what Wastelle does for you."
           />
           <div className="flex justify-center">
             <RequestPickupButton variant="default" />

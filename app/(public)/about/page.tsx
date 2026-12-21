@@ -28,7 +28,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="About us"
             title="A smarter way to deal with waste"
-            description="EcoLoop connects households and businesses with a waste management team through one simple platform — from the first request to the final recycling record."
+            description="Wastelle connects households and businesses with a waste management team through one simple platform — from the first request to the final recycling record."
           />
         </div>
       </section>
@@ -53,7 +53,7 @@ export default function AboutPage() {
 
       <section className="section-y bg-secondary/50">
         <div className="container-page">
-          <SectionHeading eyebrow="Who uses EcoLoop" title="Three roles, one workflow" />
+          <SectionHeading eyebrow="Who uses Wastelle" title="Three roles, one workflow" />
           <div className="grid gap-6 md:grid-cols-3">
             {roles.map((r, i) => (
               <Card key={r.t} className="p-6">

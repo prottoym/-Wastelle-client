@@ -159,7 +159,7 @@ export default function HomePage() {
       <section className="section-y bg-secondary/50">
         <div className="container-page">
           <SectionHeading
-            eyebrow="Why EcoLoop"
+            eyebrow="Why choose Wastelle"
             title="Collection that is simple, fair and traceable"
             description="Everything from booking to recycling happens in one place."
           />

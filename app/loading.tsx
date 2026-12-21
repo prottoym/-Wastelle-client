@@ -6,7 +6,7 @@ export default function Loading() {
       <div className="flex size-14 animate-spin items-center justify-center rounded-2xl bg-accent text-accent-foreground [animation-duration:1.6s]">
         <Recycle className="size-7" />
       </div>
-      <p className="text-sm text-muted-foreground">Loading EcoLoop…</p>
+      <p className="text-sm text-muted-foreground">Loading Wastelle…</p>
     </div>
   );
 }

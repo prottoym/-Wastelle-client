@@ -147,7 +147,7 @@ export default function AdminAreasPage() {
     <>
       <PageHeader
         title="Service areas"
-        description="Areas where EcoLoop collects waste."
+        description="Areas where Wastelle collects waste."
         actions={
           <Button
             onClick={() => {

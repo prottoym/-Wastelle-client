@@ -1,9 +1,9 @@
 import type { PaymentStatus, RequestStatus } from "@/types";
 
 export const BRAND = {
-  name: "EcoLoop",
+  name: "Wastelle",
   tagline: "Smart Waste Collection & Recycling",
-  email: "hello@ecoloop.example",
+  email: "hello@wastelle.example",
   phone: "+880 1700 000000",
   address: "Satkhira, Khulna Division, Bangladesh",
 };

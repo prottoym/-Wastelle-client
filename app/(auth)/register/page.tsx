@@ -37,7 +37,7 @@ export default function RegisterPage() {
       toast.error(taken ? "An account with this email already exists." : (error.message ?? "Registration failed"));
       return;
     }
-    toast.success("Account created! Welcome to EcoLoop.");
+    toast.success("Account created! Welcome to Wastelle.");
     router.push("/dashboard");
     router.refresh();
   }

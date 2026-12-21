@@ -98,7 +98,7 @@ function LoginForm() {
       <GoogleButton />
 
       <p className="mt-8 text-center text-sm text-muted-foreground">
-        New to EcoLoop?{" "}
+        New to Wastelle?{" "}
         <Link href="/register" className="font-semibold text-primary hover:underline">
           Create an account
         </Link>
