@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
@@ -18,7 +18,6 @@ import { loginSchema, type LoginValues } from "@/lib/validations";
 import type { Role } from "@/types";
 
 function LoginForm() {
-  const router = useRouter();
   const params = useSearchParams();
   const [show, setShow] = useState(false);
   const {
@@ -28,13 +27,15 @@ function LoginForm() {
   } = useForm<LoginValues>({ resolver: zodResolver(loginSchema) });
 
   async function onSubmit(values: LoginValues) {
-    const { error } = await signIn.email({ email: values.email, password: values.password });
+    const { data, error } = await signIn.email({ email: values.email, password: values.password });
     if (error) {
       toast.error(error.message ?? "Invalid email or password");
       return;
     }
-    const session = await authClient.getSession();
-    const user = session.data?.user as { role?: Role; isActive?: boolean } | undefined;
+    // The cached session can still be empty right after sign-in, so skip the cache
+    // and fall back to the user returned by the sign-in call itself.
+    const session = await authClient.getSession({ query: { disableCookieCache: true } });
+    const user = (session.data?.user ?? data?.user) as { role?: Role; isActive?: boolean } | undefined;
     if (user?.isActive === false) {
       await authClient.signOut();
       toast.error("Your account has been deactivated. Please contact support.");
@@ -46,8 +47,8 @@ function LoginForm() {
     // only honour the redirect if it belongs to the user's own area
     const target = redirect && redirect.startsWith(home) ? redirect : home;
     toast.success("Welcome back!");
-    router.push(target);
-    router.refresh();
+    // Full page navigation: guarantees the new session cookie is sent to the server.
+    window.location.assign(target);
   }
 
   return (

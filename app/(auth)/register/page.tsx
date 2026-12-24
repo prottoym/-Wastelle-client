@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
@@ -16,7 +15,6 @@ import { signUp } from "@/lib/auth-client";
 import { registerSchema, type RegisterValues } from "@/lib/validations";
 
 export default function RegisterPage() {
-  const router = useRouter();
   const [show, setShow] = useState(false);
   const {
     register,
@@ -38,8 +36,8 @@ export default function RegisterPage() {
       return;
     }
     toast.success("Account created! Welcome to Wastelle.");
-    router.push("/dashboard");
-    router.refresh();
+    // Full page navigation so the new session cookie is used right away.
+    window.location.assign("/dashboard");
   }
 
   return (

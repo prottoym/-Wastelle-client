@@ -13,7 +13,6 @@ import { ImageUpload } from "@/components/shared/image-upload";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -202,6 +201,7 @@ export default function RequestPickupPage() {
                 <button
                   key={c._id}
                   type="button"
+                  aria-pressed={on}
                   onClick={() => toggle(c._id)}
                   className={cn(
                     "flex items-center gap-4 rounded-2xl border bg-card p-4 text-left transition-all hover:shadow-md",
@@ -222,7 +222,15 @@ export default function RequestPickupPage() {
                     <p className="font-bold">{c.name}</p>
                     <p className="text-sm font-semibold text-primary">{money(c.pricePerKg)}/kg</p>
                   </div>
-                  <Checkbox checked={on} aria-label={`Select ${c.name}`} tabIndex={-1} />
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "flex size-5 shrink-0 items-center justify-center rounded-md border border-input bg-card",
+                      on && "border-primary bg-primary text-primary-foreground",
+                    )}
+                  >
+                    {on && <Check className="size-3.5" />}
+                  </span>
                 </button>
               );
             })}
